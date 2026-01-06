@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+<meta charset="UTF-8">
+<title>FF Phone Sensitivity Bot 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#020617;color:#e5e7eb}
+.box{max-width:460px;margin:20px auto;background:#0f172a;padding:18px;border-radius:14px}
+h2{text-align:center}
+.creator{text-align:center;font-size:12px;color:#94a3b8;margin-bottom:12px}
+label{display:block;margin-top:10px}
+input,select,button{width:100%;padding:10px;margin-top:6px;border-radius:8px;border:none}
+button{margin-top:14px;background:#22c55e;font-weight:bold}
+.res{margin-top:15px;background:#020617;padding:12px;border-radius:10px;font-size:14px}
+.v{color:#22c55e;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>FF Sensitivity Bot 2026</h2>
+<div class="creator">Created by FF_LEO.TJ</div>
+
+<label>Номи телефон</label>
+<input id="phone" placeholder="Мисол: Redmi Note 12">
+
+<label>Headshot Rate</label>
+<select id="hs">
+<option value="97">97%</option>
+<option value="95">95%</option>
+<option value="90">90%</option>
+</select>
+
+<label>Recoil</label>
+<select id="recoil">
+<option value="0">0%</option>
+<option value="2">2%</option>
+</select>
+
+<label>Aim Head</label>
+<select id="aimH">
+<option value="100">100%</option>
+<option value="95">95%</option>
+</select>
+
+<label>Aim Lock</label>
+<select id="aimL">
+<option value="100">100%</option>
+<option value="95">95%</option>
+</select>
+
+<button onclick="calc()">Гирифтани Sensitivity</button>
+
+<div class="res" id="out"></div>
+</div>
+
+<script>
+function clamp(v,min,max){return Math.max(min,Math.min(max,v))}
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+
+function phonePower(name){
+  let n=name.toLowerCase()
+  if(n.includes("iphone")||n.includes("snapdragon 8")) return 1.15
+  if(n.includes("snapdragon")||n.includes("dimensity")) return 1.05
+  return 0.95
+}
+
+function calc(){
+  let phone=document.getElementById("phone").value.trim()
+  if(!phone){alert("Номи телефонро навис");return}
+
+  let hs=+document.getElementById("hs").value
+  let recoil=+document.getElementById("recoil").value
+  let aimH=+document.getElementById("aimH").value
+  let aimL=+document.getElementById("aimL").value
+
+  let power=phonePower(phone)
+  let varr=rand(0,9)
+
+  let general=clamp((hs*1.1 + aimL*0.8 - recoil*6)*power + varr,0,200)
+  let redDot=clamp((hs + aimH - recoil*5)*power + varr,0,200)
+  let scope2x=clamp((hs*0.95 + aimH*0.9 - recoil*4)*power + varr,0,200)
+  let scope4x=clamp((hs*0.85 + aimL*0.8 - recoil*3)*power + varr,0,200)
+  let awm=clamp((hs*0.75 + aimL*0.9 - recoil*2)*power + varr,0,200)
+
+  let fireBtn=clamp(Math.round(40 + power*10 + rand(0,5)),40,55)
+
+  document.getElementById("out").innerHTML=
+  `📱 Телефон: <span class="v">${phone}</span><br><br>
+  🎯 General: <span class="v">${general}</span><br>
+  🔴 Red Dot: <span class="v">${redDot}</span><br>
+  🔍 2x Scope: <span class="v">${scope2x}</span><br>
+  🔭 4x Scope: <span class="v">${scope4x}</span><br>
+  🎯 AWM/Sniper: <span class="v">${awm}</span><br><br>
+  🔥 Fire Button Size: <span class="v">${fireBtn}</span><br>
+  🎲 Variation: ${varr} (Real & Safe)`
+}
+</script>
+
+</body>
+</html>
